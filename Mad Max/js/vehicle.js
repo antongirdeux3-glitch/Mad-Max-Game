@@ -104,10 +104,10 @@ class PlayerVehicle {
 
         // Isometric camera projection
         const screenX =
-            480 + ((this.x - camera.x) - (this.y - camera.y)) * 32;
+            GAME_WIDTH / 2 + ((this.x - camera.x) - (this.y - camera.y)) * 32;
 
         const screenY =
-            270 + ((this.x - camera.x) + (this.y - camera.y)) * 16;
+            GAME_HEIGHT / 2 + ((this.x - camera.x) + (this.y - camera.y)) * 16;
 
         const directionX =
             Math.cos(this.angle) - Math.sin(this.angle);
