@@ -111,10 +111,10 @@ class EnemyVehicle {
         if (this.isDestroyed) return;
 
         const screenX =
-            480 + ((this.x - camera.x) - (this.y - camera.y)) * 32;
+            GAME_WIDTH / 2 + ((this.x - camera.x) - (this.y - camera.y)) * 32;
 
         const screenY =
-            270 + ((this.x - camera.x) + (this.y - camera.y)) * 16;
+            GAME_HEIGHT / 2 + ((this.x - camera.x) + (this.y - camera.y)) * 16;
 
         // Convert the world direction into a screen direction
         const screenDirectionX =
