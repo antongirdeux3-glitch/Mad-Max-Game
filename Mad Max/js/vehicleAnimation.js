@@ -7,8 +7,8 @@
 class VehicleAnimation {
     constructor(configuration = {}) {
         this.frameSize = 128;
-        this.drawWidth = configuration.drawWidth ?? 112;
-        this.drawHeight = configuration.drawHeight ?? 112;
+        this.drawWidth = configuration.drawWidth ?? 96;
+        this.drawHeight = configuration.drawHeight ?? 96;
         this.sheets = {
             idle: this.loadSheet(configuration.idleSrc || "Assets/Auto_IDLE.webp"),
             driving: this.loadSheet(configuration.drivingSrc || "Assets/Auto_Driving.webp")
