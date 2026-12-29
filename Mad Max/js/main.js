@@ -16,6 +16,7 @@ const camera = new Camera();
 gameWorld.camera = camera;
 
 const collisionSystem = new CollisionSystem();
+const playerWeapons = new PlayerWeaponSystem();
 
 // =====================================
 // PLAYER VEHICLE

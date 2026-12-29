@@ -1,70 +1,40 @@
 /*
- * Player vehicle sprite animation controller.
- * Sprite sheets: 8 direction rows; frames run left-to-right.
- * Row order: back, back-right, right, front-right, front,
- * front-left, left, back-left.
+ * Bighorn idle sprite sheet.
+ * Source artwork: 2048x1152, 4 columns x 2 rows.
+ * Each cell is 512x576; one view per direction.
  */
 class VehicleAnimation {
     constructor(configuration = {}) {
-        this.frameSize = 128;
-        this.drawWidth = configuration.drawWidth ?? 96;
-        this.drawHeight = configuration.drawHeight ?? 96;
-        this.sheets = {
-            idle: this.loadSheet(configuration.idleSrc || "Assets/Auto_IDLE.webp"),
-            driving: this.loadSheet(configuration.drivingSrc || "Assets/Auto_Driving.webp")
-        };
-        this.state = "idle";
-        this.frame = 0;
-        this.frameTimer = 0;
-        this.directionRow = 2;
-        this.fps = { idle: 4, driving: 10 };
+        this.frameWidth = 512;
+        this.frameHeight = 576;
+        this.drawWidth = configuration.drawWidth ?? 116;
+        this.drawHeight = configuration.drawHeight ?? 130;
+        this.image = new Image();
+        this.image.src = configuration.idleSrc || "Assets/Bighorn_Idle.webp";
+        this.image.onerror = () => console.error("Unable to load Bighorn idle sheet:", this.image.src);
+        this.directionIndex = 0;
     }
 
-    loadSheet(source) {
-        const image = new Image();
-        image.src = source;
-        image.onerror = () => console.error("Unable to load vehicle sprite sheet:", source);
-        return image;
-    }
-
-    getDirectionRow(screenAngle) {
+    getDirectionIndex(screenAngle) {
         const sector = Math.PI / 4;
         const normalized = ((screenAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        // Row 0 faces screen-up; row 2 right; row 4 down; row 6 left.
-        return (Math.round(normalized / sector) + 2) % 8;
+        return Math.round(normalized / sector) % 8;
     }
 
-    update(deltaTime, speed, screenAngle) {
-        const nextState = Math.abs(speed) > 0.12 ? "driving" : "idle";
-        if (nextState !== this.state) {
-            this.state = nextState;
-            this.frame = 0;
-            this.frameTimer = 0;
-        }
-
-        this.directionRow = this.getDirectionRow(screenAngle);
-        const frameCount = this.state === "idle" ? 4 : 8;
-        const frameDuration = 1 / this.fps[this.state];
-        this.frameTimer += Math.min(deltaTime, 0.05);
-        while (this.frameTimer >= frameDuration) {
-            this.frameTimer -= frameDuration;
-            this.frame = (this.frame + 1) % frameCount;
-        }
+    update(_deltaTime, _speed, screenAngle) {
+        this.directionIndex = this.getDirectionIndex(screenAngle);
     }
 
     draw(context, screenX, screenY) {
-        const sheet = this.sheets[this.state];
-        if (!sheet || !sheet.complete || sheet.naturalWidth === 0) return false;
+        if (!this.image.complete || this.image.naturalWidth === 0) return false;
+        const col = this.directionIndex % 4;
+        const row = Math.floor(this.directionIndex / 4);
         context.drawImage(
-            sheet,
-            this.frame * this.frameSize,
-            this.directionRow * this.frameSize,
-            this.frameSize,
-            this.frameSize,
-            screenX - this.drawWidth / 2,
-            screenY - this.drawHeight / 2,
-            this.drawWidth,
-            this.drawHeight
+            this.image,
+            col * this.frameWidth, row * this.frameHeight,
+            this.frameWidth, this.frameHeight,
+            screenX - this.drawWidth / 2, screenY - this.drawHeight / 2,
+            this.drawWidth, this.drawHeight
         );
         return true;
     }
