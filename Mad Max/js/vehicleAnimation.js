@@ -18,7 +18,7 @@ class VehicleAnimation {
     getDirectionIndex(screenAngle) {
         const sector = Math.PI / 4;
         const normalized = ((screenAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        return Math.round(normalized / sector) % 8;
+        return (8 - Math.round(normalized / sector)) % 8;
     }
 
     update(_deltaTime, _speed, screenAngle) {
